@@ -1,0 +1,168 @@
+"""
+input {
+  file {
+    path => "/mnt/c/Users/thega/Downloads/Linux_2k.log"
+    start_position => "beginning"
+    sincedb_path => "/dev/null"
+    mode => "read"
+  }
+}
+
+filter {
+  grok {
+    match => { "message" => "%{SYSLOGTIMESTAMP:timestamp} %{HOSTNAME:host} %{WORD:process}\(%{DATA:auth_module}\)\[%{NUMBER:pid}\]: %{GREEDYDATA:details}" }
+  }
+  date {
+    match => ["timestamp", "MMM dd HH:mm:ss"]
+    target => "@timestamp"
+  }
+}
+
+output {
+  elasticsearch {
+    hosts => ["http://localhost:9200"]
+    index => "linux-auth-logs"
+    user => "elastic"
+    password => "Cys1CYsf"
+  }
+}
+"""
+
+"""
+input {
+  file {
+    path => "/mnt/c/Users/thega/Downloads/Linux_2k.log"
+    start_position => "beginning"
+    sincedb_path => "/dev/null"
+    mode => "read"
+  }
+}
+
+filter {
+  grok {
+    match => {
+      "message" => "%{SYSLOGTIMESTAMP:timestamp} %{HOSTNAME:host} %{WORD:process}(?:\[%{NUMBER:pid}\])?: %{GREEDYDATA:details}"
+    }
+  }
+
+  # Optional: extract user and rhost from SSH failures
+  if "sshd" in [process] and "Failed password" in [details] {
+    grok {
+      match => {
+        "details" => "Failed password for(?: invalid user)? %{USERNAME:user} from %{IP:rhost}"
+      }
+    }
+  }
+
+  date {
+    match => ["timestamp", "MMM dd HH:mm:ss"]
+    target => "@timestamp"
+  }
+}
+
+output {
+  elasticsearch {
+    hosts => ["http://localhost:9200"]
+    index => "linux-auth-logs"
+    user => "elastic"
+    password => "Cys1CYsf"
+  }
+}
+"""
+"""
+input {
+  file {
+    path => "/mnt/c/Users/thega/Downloads/Linux_2k.log"
+    start_position => "beginning"
+    sincedb_path => "/dev/null"
+    mode => "read"
+  }
+}
+
+filter {
+  grok {
+    match => {
+      "message" => "%{SYSLOGTIMESTAMP:timestamp} %{HOSTNAME:host} %{WORD:process}: %{GREEDYDATA:details}"
+    }
+  }
+
+  date {
+    match => ["timestamp", "MMM dd HH:mm:ss"]
+    target => "@timestamp"
+  }
+}
+
+output {
+  elasticsearch {
+    hosts => ["http://localhost:9200"]
+    index => "linux-auth-logs"
+    user => "elastic"
+    password => "Cys1CYsf"
+  }
+}
+"""
+"""
+input {
+  file {
+    path => "/mnt/c/Users/thega/Downloads/Linux_2k.log"
+    start_position => "beginning"
+    sincedb_path => "/dev/null"
+    mode => "read"
+  }
+}
+
+filter { }
+
+
+output {
+  elasticsearch {
+    hosts => ["http://localhost:9200"]
+    index => "updated_my_project_sample_logs"
+    user => "elastic"
+    password => "Cys1CYsf"
+  }
+  stdout { codec => rubydebug }
+}
+"""
+
+
+input {
+  file {
+    path => "/mnt/c/Users/thega/Downloads/Linux_2k.log"
+    start_position => "beginning"
+    sincedb_path => "/dev/null"
+  }
+}
+
+
+filter {
+
+  grok {
+    match => {
+      "message" => "%{SYSLOGTIMESTAMP:log_timestamp} %{HOSTNAME:host} %{DATA:process}(?:\[%{NUMBER:pid}\])?: %{GREEDYDATA:log_message}"
+    }
+  }
+
+  mutate {
+    add_field => { "log_year" => "2005" }
+    add_field => { "full_timestamp" => "%{log_timestamp} %{log_year}" }
+  }
+
+  date {
+    match => [ "full_timestamp", "MMM dd HH:mm:ss yyyy" ]
+    target => "@timestamp"
+  }
+
+}
+
+output {
+  elasticsearch {
+    #hosts => ["http://localhost:9200"]
+    hosts => ["http://host.docker.internal:9200"]
+    index => "linux-auth-logs"
+  }
+
+  stdout { codec => rubydebug }
+}
+
+

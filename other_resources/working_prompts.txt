@@ -1,0 +1,59 @@
+
+
+# ✅ GUARANTEED-HIT PROMPTS (v0.1 SAFE SET)
+
+These prompts are chosen so that:
+
+* The model does **not need to guess**
+* Queries rely on **structured fields you created**
+* Time ranges actually exist in the data
+* No fragile text matching unless necessary
+
+---
+
+Show SSH authentication failures
+Show all authentication failures
+Show all SSH-related events
+Show failed logins handled by sshd
+
+
+
+⚠️ **ONLY USE THESE DAYS** (they exist in your data):
+
+* July 2, 2005
+* June 20, 2005
+* June 25, 2005
+
+
+
+Show SSH authentication failures on July 2, 2005
+
+Show kernel events
+
+Show events containing authentication failure
+
+
+
+
+## 🚫 PROMPTS YOU SHOULD **NOT** USE (v0.1)
+
+These will cause **zero hits or bad queries**:
+
+❌ “Show events from July 2”
+→ year ambiguity
+
+❌ “Show successful logins”
+→ you didn’t parse success explicitly
+
+❌ “Top IPs attacking the server”
+→ IPs not extracted into a field yet
+
+❌ “Most frequent attackers”
+→ requires aggregation (not KQL-only)
+
+❌ “Summarize / group by / count”
+→ KQL can’t aggregate
+
+
+
+

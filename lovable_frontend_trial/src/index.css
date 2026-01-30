@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Deep Navy/Black background for SOC-style dashboard */
+    --background: 222 47% 5%;
+    --foreground: 210 40% 96%;
+
+    /* Card surfaces - slightly elevated dark */
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 96%;
+
+    /* Primary: Crimson Red accent */
+    --primary: 0 84% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary: Dark slate */
+    --secondary: 217 33% 12%;
+    --secondary-foreground: 210 40% 96%;
+
+    /* Muted for subtle elements */
+    --muted: 217 33% 15%;
+    --muted-foreground: 215 20% 55%;
+
+    /* Accent - matches primary red */
+    --accent: 0 84% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive - brighter red for warnings */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders and inputs */
+    --border: 217 33% 18%;
+    --input: 217 33% 12%;
+    --ring: 0 84% 45%;
+
+    --radius: 0.5rem;
+
+    /* Success color */
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning/Caution */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 0%;
+
+    /* Chart colors */
+    --chart-red: 0 84% 50%;
+    --chart-green: 160 84% 39%;
+    --chart-blue: 217 91% 60%;
+    --chart-orange: 25 95% 53%;
+    --chart-purple: 262 83% 58%;
+
+    /* Sidebar - very dark */
+    --sidebar-background: 222 47% 4%;
+    --sidebar-foreground: 215 20% 65%;
+    --sidebar-primary: 0 84% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 217 33% 12%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 217 33% 15%;
+    --sidebar-ring: 0 84% 45%;
+
+    /* Glow effects */
+    --glow-red: 0 84% 45% / 0.3;
+  }
+}
+
+/* Custom scrollbar for dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground));
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
